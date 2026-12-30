@@ -141,7 +141,11 @@ class BaseAnswerResource:
 
         return None
 
-    def complete_stream(
+    def complete_stream(self, *args, **kwargs):
+        kwargs.pop('retriever', None)
+        return self._complete_stream_impl(*args, **kwargs)
+
+    def _complete_stream_impl(
         self,
         question: str,
         agent: Any,
