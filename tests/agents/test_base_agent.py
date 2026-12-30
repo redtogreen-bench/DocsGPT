@@ -132,16 +132,32 @@ class TestBaseAgentBuildMessages:
     def test_build_messages_uses_title_as_fallback(
         self, agent_base_params, mock_llm_creator, mock_llm_handler_creator
     ):
+        agent_base_params["chat_history"] = [
+            {"title": "Document title", "response": "Answer without a prompt"}
+        ]
         agent = ClassicAgent(**agent_base_params)
 
         messages = agent._build_messages("System prompt", "query")
+
+        assert messages == [
+            {"role": "system", "content": "System prompt"},
+            {"role": "user", "content": "query"},
+        ]
 
     def test_build_messages_uses_source_as_fallback(
         self, agent_base_params, mock_llm_creator, mock_llm_handler_creator
     ):
+        agent_base_params["chat_history"] = [
+            {"source": "document.pdf", "prompt": "Question without a response"}
+        ]
         agent = ClassicAgent(**agent_base_params)
 
         messages = agent._build_messages("System prompt", "query")
+
+        assert messages == [
+            {"role": "system", "content": "System prompt"},
+            {"role": "user", "content": "query"},
+        ]
 
 
 @pytest.mark.unit
